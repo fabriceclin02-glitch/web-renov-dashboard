@@ -1,207 +1,260 @@
-<!doctype html>
-<html lang="fr">
-<head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Web Rénov — Le Dashboard · Clipia</title>
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Web Rénov — Le Dashboard (miroir GitHub)</title>
 <style>
-  :root{--bg:#0d0a1a;--panel:#171233;--panel2:#1e1845;--line:#322a63;--txt:#f2efff;--mut:#a79fd6;--cyn:#22d3ee;--grn:#4ade80}
-  *{box-sizing:border-box;margin:0;padding:0}
-  body{background:var(--bg);color:var(--txt);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:22px 16px 60px}
-  .wrap{max-width:1180px;margin:0 auto}
-  header{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
-  header img{width:84px;height:84px;object-fit:contain;border-radius:18px;background:#fff;padding:6px}
-  h1{font-size:30px;line-height:1.1}
-  h1 span{color:var(--cyn)}
-  .sub{color:var(--mut);font-size:15px;margin-top:4px}
-  .badge{display:inline-block;background:var(--panel2);border:1px solid var(--line);color:var(--mut);border-radius:999px;padding:5px 12px;font-size:13px;margin-top:10px}
-  h2{font-size:21px;margin:34px 0 14px}
-  h2 small{color:var(--mut);font-size:14px;font-weight:400}
-  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:18px}
-  .stat{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}
-  .stat b{font-size:26px;display:block}
-  .stat span{color:var(--mut);font-size:13px}
-  .agents{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
-  .agent{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;text-align:center}
-  .agent img{width:110px;height:110px;object-fit:cover;border-radius:50%;border:3px solid var(--c,#7c3aed)}
-  .agent h3{margin:10px 0 2px;font-size:18px}
-  .agent .role{color:var(--cyn);font-size:13px;min-height:34px}
-  .agent p{color:var(--mut);font-size:13px;text-align:left;margin-top:8px;line-height:1.45}
-  .agent .jr{border-top:1px solid var(--line);padding-top:8px}
-  .agent .jr b{color:#fff}
-  table{width:100%;border-collapse:collapse;background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;font-size:14px}
-  th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
-  th{background:var(--panel2)}
-  tr:last-child td{border-bottom:none}
-  .pill{display:inline-block;border-radius:999px;padding:3px 10px;font-size:12px;background:#3a2f14;color:#facc15;border:1px solid #6b5716;white-space:nowrap}
-  .pill.ok{background:#0f2f1a;color:var(--grn);border-color:#1d5c33}
-  .pill.err{background:#3a1414;color:#f87171;border-color:#6b1616}
-  a{color:var(--cyn);text-decoration:none}
-  a:hover{text-decoration:underline}
-  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-  @media(max-width:760px){.grid2{grid-template-columns:1fr}}
-  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}
-  .card h3{margin-bottom:10px;font-size:16px}
-  .card li{color:var(--mut);font-size:14px;margin:0 0 8px 18px;line-height:1.5}
-  .card li b{color:#fff}
-  .journal div{border-bottom:1px solid var(--line);padding:10px 0;font-size:14px;color:var(--mut);line-height:1.5}
-  .journal div:last-child{border-bottom:none}
-  .journal b{color:#fff}
-  footer{color:var(--mut);font-size:13px;margin-top:40px;text-align:center;line-height:1.6}
-</style>
-</head>
-<body>
-<div class="wrap">
-
-<header>
-  <img src="assets/logo.webp" alt="Logo Clipia Web Rénov — Flize" />
-  <div>
-    <h1>Web Rénov — <span>Le Dashboard</span></h1>
-    <div class="sub">Web Rénov par Clipia — Clipia Studio, 07 51 88 06 50 · Flize</div>
-    <div class="badge">Copie publique du dashboard, à l'identique — mise à jour par Muse après chaque envoi. Le dashboard vivant (agents joignables par chat) reste dans l'application Muse de Fab.</div>
-  </div>
-</header>
-
-<div class="stats">
-  <div class="stat"><b>705</b><span>prospects au total</span></div>
-  <div class="stat"><b>694</b><span>mails prouvés envoyés</span></div>
-  <div class="stat"><b>523</b><span>propositions créées</span></div>
-  <div class="stat"><b>28</b><span>prospects chauds</span></div>
-  <div class="stat"><b>11</b><span>réponses reçues</span></div>
-  <div class="stat"><b>12</b><span>STOP (exclus de tout envoi)</span></div>
-  <div class="stat"><b>42</b><span>fiches suivies ici</span></div>
-  <div class="stat"><b>4 187,70 €</b><span>de CA potentiel</span></div>
-  <div class="stat"><b>0</b><span>client payé pour l'instant</span></div>
+body{background:#0d0a1f;color:#fff;font-family:Arial,Helvetica,sans-serif;margin:0;padding:18px}
+h1{font-size:24px;margin:0} h2{color:#22d3ee;font-size:19px;margin:26px 0 10px}
+.maj{color:#aaa;font-size:13px;margin-top:4px}
+.grille{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-top:14px}
+.carte{background:#171233;border:1px solid #7c3aed;border-radius:12px;padding:12px;text-align:center}
+.num{font-size:24px;font-weight:bold;color:#22d3ee} .lbl{font-size:12px;color:#ccc;margin-top:2px}
+.prets{background:#171233;border:2px solid #22d3ee;border-radius:12px;padding:16px;text-align:center;margin-top:14px}
+.prets .num{font-size:40px}
+.fiche{background:#171233;border:1px solid #3b2d6e;border-radius:10px;padding:10px 12px;margin-bottom:8px}
+.nom{font-weight:bold} .statut{color:#f5a623;font-size:12px;font-weight:normal}
+.obj{color:#bbb;font-size:13px;margin-top:2px}
+.liens{margin-top:5px;font-size:14px} a{color:#22d3ee} .vide{color:#888;font-size:13px}
+.pied{color:#888;font-size:12px;margin-top:28px;line-height:1.5}
+</style></head><body>
+<h1>Web Rénov — Le Dashboard</h1>
+<div class="maj">Miroir GitHub alimenté par les données réelles du dashboard Muse — Mis à jour : 29 décembre 2026, 15 h 30 (heure de Paris)</div>
+<div class="grille"><div class="carte"><div class="num">705</div><div class="lbl">Prospects</div></div><div class="carte"><div class="num">694</div><div class="lbl">Mails prouvés</div></div><div class="carte"><div class="num">523</div><div class="lbl">Propositions</div></div><div class="carte"><div class="num">28</div><div class="lbl">Chauds</div></div><div class="carte"><div class="num">11</div><div class="lbl">Réponses</div></div><div class="carte"><div class="num">12</div><div class="lbl">STOP</div></div><div class="carte"><div class="num"></div><div class="lbl">Clients payés</div></div><div class="carte"><div class="num">4 187,70 €</div><div class="lbl">CA potentiel</div></div></div>
+<div class="prets"><div class="num">14</div><div class="lbl">Mails prêts à envoyer (packages complets, prix 299,90 € + 59,90 €/mois)</div></div>
+<div class="grille">
+<div class="carte"><div class="num">2</div><div class="lbl">À rappeler</div></div>
+<div class="carte"><div class="num"></div><div class="lbl">Intéressés</div></div>
+<div class="carte"><div class="num">1</div><div class="lbl">Non intéressés</div></div>
+<div class="carte"><div class="num">27</div><div class="lbl">Sites pas encore créés</div></div>
+<div class="carte"><div class="num">1</div><div class="lbl">Supprimés</div></div>
 </div>
-
-<h2>L'équipe des agents <small>— les 8 agents Web Rénov et Ultra, l'orchestrateur</small></h2>
-<div class="agents">
-  <div class="agent" style="--c:#22d3ee"><img src="assets/robot-ultra.webp" alt="Ultra" /><h3>Ultra</h3><div class="role">Super agent — orchestrateur des campagnes produits</div><p>Orchestre les campagnes à partir des ordres de Fab : crée la stratégie, active les agents concernés et suit l'avancement. Ne lance jamais un envoi sans l'ordre de Fab.</p><p class="jr"><b>Dernière action :</b> stratégie « Relance des 28 prospects chauds » créée — Inès, Léo, Margaux et Paul activés.</p></div>
-  <div class="agent" style="--c:#f5a623"><img src="assets/robot-atlas.webp" alt="Atlas" /><h3>Atlas</h3><div class="role">Super agent — supervision</div><p>Supervise toute l'équipe : vérifie que chaque agent lit la base avant d'agir et écrit son journal juste après. Remonte à Fab ce qui bloque, sans rien inventer.</p><p class="jr"><b>Dernière action :</b> campagne Noël Bâtiment du jour suivie (prospection à 50 km autour de Flize, envois de 8 h à 20 h).</p></div>
-  <div class="agent" style="--c:#a78bfa"><img src="assets/robot-margaux.webp" alt="Margaux" /><h3>Margaux</h3><div class="role">Cheffe d'équipe — coordination</div><p>Coordonne l'équipe et répartit le travail. Ne valide jamais un mail à la place de Fab : la validation se fait par Fab, dans le dashboard.</p><p class="jr"><b>Mission en cours :</b> rédiger pour chaque prospect un mail de relance personnalisé depuis son ancien site réel, présentant sa V2.</p></div>
-  <div class="agent" style="--c:#38bdf8"><img src="assets/robot-hugo.webp" alt="Hugo" /><h3>Hugo</h3><div class="role">Prospecteur — nouvelles fiches</div><p>Crée les nouvelles fiches prospects complètes : nom, secteur, ville, téléphone, e-mail, lien de l'ancien site. Aucune fiche à moitié remplie.</p></div>
-  <div class="agent" style="--c:#f472b6"><img src="assets/robot-ines.webp" alt="Inès" /><h3>Inès</h3><div class="role">Vérificatrice — audits, rebonds, STOP</div><p>Vérifie les audits et les rebonds. Pose un STOP uniquement sur preuve (réponse du prospect) : un STOP est définitif, plus aucun envoi ensuite.</p><p class="jr"><b>Mission en cours :</b> croiser les 28 prospects chauds avec les 12 STOP et vérifier chaque adresse e-mail avant envoi.</p></div>
-  <div class="agent" style="--c:#fb923c"><img src="assets/robot-leo.webp" alt="Léo" /><h3>Léo</h3><div class="role">Créateur — refontes et maquettes de sites</div><p>Crée les refontes et maquettes à partir de l'ancien site réel du prospect (ses images reprises quand elles existent, sinon créées). Signature « Web Rénov par Clipia » sur chaque création.</p><p class="jr"><b>Mission en cours :</b> créer la 2e proposition de chaque prospect chaud — les 7 premiers sites V2 sont en ligne.</p></div>
-  <div class="agent" style="--c:#4ade80"><img src="assets/robot-nina.webp" alt="Nina" /><h3>Nina</h3><div class="role">Vidéaste — vidéos de présentation</div><p>Produit les vidéos de présentation des refontes : le client voit son nouveau site, le parcours de réservation et le paiement. Minimum 720p, aperçu montré à Fab avant tout envoi.</p><p class="jr"><b>Dernière action :</b> vidéo des Forges d'en Haut validée par Fab.</p></div>
-  <div class="agent" style="--c:#facc15"><img src="assets/robot-paul.webp" alt="Paul" /><h3>Paul</h3><div class="role">Expéditeur — envois des mails</div><p>N'envoie un mail que si trois conditions sont réunies : mail personnalisé depuis l'ancien site réel, validé par Fab dans le dashboard, prospect non-STOP. Envoi un par un, depuis Gmail, images intégrées au corps du mail.</p><p class="jr"><b>Mission en cours :</b> préparer les envois par ordre de priorité, uniquement sur la liste vérifiée par Inès et après validation de Fab.</p></div>
-  <div class="agent" style="--c:#f87171"><img src="assets/robot-camille.webp" alt="Camille" /><h3>Camille</h3><div class="role">Suivi — réponses et relances</div><p>Suit les réponses et prépare les relances : pour un prospect à relancer, une deuxième proposition plus aboutie que la première maquette. Si une réponse est un STOP, elle transmet à Inès.</p></div>
-</div>
-
-<h2>À valider <small>— les mails prêts à envoyer, en HTML, avec l'ancien site et le nouveau site de chaque prospect</small></h2>
-<table>
-  <tr><th>Prospect</th><th>Mail prêt à envoyer (HTML)</th><th>Ancien site</th><th>Nouveau site V2</th><th>État</th></tr>
-  <tr><td>Meublé Hagimont</td><td><a href="mails/mail-meuble-hagimont.html">Voir le mail en HTML</a></td><td>Aucun site propre (fiche office de tourisme)</td><td><a href="https://fabriceclin02-glitch.github.io/maquettes-web-renov/meuble-hagimont/">Voir le site</a></td><td><span class="pill">En attente de validation</span></td></tr>
-  <tr><td>Gîte forêts et lacs</td><td><a href="mails/mail-gite-forets-et-lacs.html">Voir le mail en HTML</a></td><td>Aucun site propre (annonces Airbnb)</td><td><a href="https://fabriceclin02-glitch.github.io/maquettes-web-renov/gite-forets-et-lacs/">Voir le site</a></td><td><span class="pill">En attente de validation</span></td></tr>
-  <tr><td>Luthier William Scotto</td><td><a href="mails/mail-luthier-william-scotto.html">Voir le mail en HTML</a></td><td>Aucun site propre (coordonnées contradictoires selon les sources)</td><td><a href="https://fabriceclin02-glitch.github.io/maquettes-web-renov/luthier-william-scotto/">Voir le site</a></td><td><span class="pill">En attente de validation</span></td></tr>
-  <tr><td>Meublé Schmitz Sébastien</td><td><a href="mails/mail-meuble-schmitz.html">Voir le mail en HTML</a></td><td>Aucun site propre (plateformes de location)</td><td><a href="https://fabriceclin02-glitch.github.io/maquettes-web-renov/meuble-schmitz/">Voir le site</a></td><td><span class="pill">En attente de validation</span></td></tr>
-  <tr><td>Autrement soie</td><td><a href="mails/mail-autrement-soie.html">Voir le mail en HTML</a></td><td>Aucun site propre (blog Canalblog arrêté en 2023)</td><td><a href="https://fabriceclin02-glitch.github.io/maquettes-web-renov/autrement-soie/">Voir le site</a></td><td><span class="pill">En attente de validation</span></td></tr>
-  <tr><td>Chalet Edelweiss</td><td><a href="mails/mail-chalet-edelweiss.html">Voir le mail en HTML</a></td><td>Aucun site propre (chaletedelweiss.fr = homonyme des Alpes)</td><td><a href="https://fabriceclin02-glitch.github.io/maquettes-web-renov/chalet-edelweiss/">Voir le site</a></td><td><span class="pill">En attente de validation</span></td></tr>
-  <tr><td>Le Loft Ambiance USA</td><td><a href="mails/mail-le-loft-ambiance-usa.html">Voir le mail en HTML</a></td><td>Aucun site propre (fiches plateformes contradictoires)</td><td><a href="https://fabriceclin02-glitch.github.io/maquettes-web-renov/le-loft-ambiance-usa/">Voir le site</a></td><td><span class="pill">En attente de validation</span></td></tr>
-  <tr><td>Gîtes Ruraux Les Forges d'en Haut</td><td>Brouillon texte en attente (offre Premium 399,90 € + 59,90 €/mois)</td><td><a href="http://gite.boutancourt.free.fr">gite.boutancourt.free.fr</a></td><td>Refonte « 2050 » terminée et validée par Fab</td><td><span class="pill">En attente de validation</span></td></tr>
-  <tr><td>Brasserie Ardwen</td><td>Brouillon texte en attente</td><td>Aucun site propre relevé</td><td>Maquette à créer</td><td><span class="pill">En attente de validation</span></td></tr>
-  <tr><td>Hagimont / Forêts et Lacs / Scotto — anciennes versions à 29,90 €</td><td>Versions erronées remplacées par celles ci-dessus (299,90 €)</td><td>—</td><td>—</td><td><span class="pill err">À ne jamais envoyer</span></td></tr>
-</table>
-
-<h2>Ce qui a été envoyé <small>— envois prouvés, première campagne</small></h2>
-<div class="grid2">
-  <div class="card">
-    <h3>Envois prouvés par jour</h3>
-    <li><b>23 novembre :</b> 33 envois</li>
-    <li><b>24 novembre :</b> 3 envois</li>
-    <li><b>25 novembre :</b> 4 envois</li>
-    <li><b>26 novembre :</b> 1 envoi</li>
-    <li><b>28 novembre :</b> 5 envois</li>
-    <li><b>9 décembre :</b> 13 envois</li>
-    <li><b>Total de la base :</b> 694 mails prouvés, 523 propositions, 11 réponses, 12 STOP.</li>
-  </div>
-  <div class="card">
-    <h3>Campagne en cours — relance des 28 chauds</h3>
-    <li><b>7 sites V2 en ligne et vérifiés</b>, 7 mails HTML personnalisés prêts avec l'audit complet du site actuel de chaque prospect (section « À valider »).</li>
-    <li><b>Relances envoyées : 0 pour l'instant</b> — aucun envoi ne sera marqué « envoyé » sans la preuve dans les Messages envoyés de Gmail.</li>
-    <li><b>21 prospects chauds sans adresse e-mail retrouvée</b> : recherche en cours chez Inès.</li>
-    <li><b>Offre :</b> création 299,90 € (au lieu de 1 499 €) + abonnement 59,90 €/mois. TVA non applicable, art. 293 B du CGI.</li>
-  </div>
-</div>
-
-<h2>Relances <small>— état réel, prospect par prospect, avec le mail HTML et l'ancien site</small></h2>
-<table>
-  <tr><th>Prospect</th><th>Secteur</th><th>Téléphone</th><th>E-mail</th><th>État</th><th>Mail HTML</th><th>Ancien site</th><th>Nouveau site V2</th></tr>
-  <tr><td>Atelier-Galerie du Rocher</td><td>Galerie d'art</td><td>04 94 59 69 52</td><td>—</td><td><span class="pill">À faire</span></td><td>—</td><td>—</td><td>—</td></tr>
-  <tr><td>Meublé Hagimont</td><td>Meublé de tourisme</td><td>06 87 54 63 63</td><td>hagimontp88@gmail.com</td><td><span class="pill">À faire</span></td><td><a href="mails/mail-meuble-hagimont.html">Voir le mail</a></td><td>Aucun site propre</td><td><a href="https://fabriceclin02-glitch.github.io/maquettes-web-renov/meuble-hagimont/">Voir le site</a></td></tr>
-  <tr><td>La Jeanne</td><td>Hébergement touristique</td><td>06 83 83 57 61</td><td>—</td><td><span class="pill">À faire</span></td><td>—</td><td>—</td><td>—</td></tr>
-  <tr><td>Gîte forêts et lacs</td><td>Gîte</td><td>06 77 22 31 12</td><td>lise.iffly@gmail.com</td><td><span class="pill">À faire</span></td><td><a href="mails/mail-gite-forets-et-lacs.html">Voir le mail</a></td><td>Aucun site propre</td><td><a href="https://fabriceclin02-glitch.github.io/maquettes-web-renov/gite-forets-et-lacs/">Voir le site</a></td></tr>
-  <tr><td>Le Corbier Photo</td><td>Photographe</td><td>06 43 46 01 37</td><td>—</td><td><span class="pill">À faire</span></td><td>—</td><td>—</td><td>—</td></tr>
-  <tr><td>Luthier William Scotto</td><td>Luthier</td><td>07 83 12 14 31</td><td>william.scotto@free.fr</td><td><span class="pill">À faire</span></td><td><a href="mails/mail-luthier-william-scotto.html">Voir le mail</a></td><td>Aucun site propre</td><td><a href="https://fabriceclin02-glitch.github.io/maquettes-web-renov/luthier-william-scotto/">Voir le site</a></td></tr>
-  <tr><td>Meublé Le Secretain</td><td>Meublé de tourisme</td><td>—</td><td>—</td><td><span class="pill">À faire</span></td><td>—</td><td>—</td><td>—</td></tr>
-  <tr><td>Mosaïste Sophie Munoz</td><td>Artisanat d'art — mosaïque</td><td>06 49 67 25 63</td><td>—</td><td><span class="pill">À faire</span></td><td>—</td><td>—</td><td>—</td></tr>
-  <tr><td>Meublé Schmitz Sébastien</td><td>Meublé de tourisme</td><td>06 14 82 91 28</td><td>sebastienschmitz888@gmail.com</td><td><span class="pill">À faire</span></td><td><a href="mails/mail-meuble-schmitz.html">Voir le mail</a></td><td>Aucun site propre</td><td><a href="https://fabriceclin02-glitch.github.io/maquettes-web-renov/meuble-schmitz/">Voir le site</a></td></tr>
-  <tr><td>Studios Belross</td><td>Studios — hébergement</td><td>06 86 93 85 51</td><td>—</td><td><span class="pill">À faire</span></td><td>—</td><td>—</td><td>—</td></tr>
-  <tr><td>Galerie Anima</td><td>Galerie d'art</td><td>06 78 54 75 67</td><td>—</td><td><span class="pill">À faire</span></td><td>—</td><td>—</td><td>—</td></tr>
-  <tr><td>Le Stockage</td><td>Stockage — garde-meubles</td><td>07 66 83 60 97</td><td>—</td><td><span class="pill">À faire</span></td><td>—</td><td>—</td><td>—</td></tr>
-  <tr><td>Le Shed</td><td>Lieu — événementiel</td><td>02 58 47 03 85</td><td>—</td><td><span class="pill">À faire</span></td><td>—</td><td>—</td><td>—</td></tr>
-  <tr><td>Château Chanterelles</td><td>Château — événementiel</td><td>06 64 98 29 95</td><td>—</td><td><span class="pill">À faire</span></td><td>—</td><td>—</td><td>—</td></tr>
-  <tr><td>Gîte Emilon</td><td>Gîte</td><td>06 26 27 28 24</td><td>—</td><td><span class="pill">À faire</span></td><td>—</td><td>—</td><td>—</td></tr>
-  <tr><td>Gîtes des prés</td><td>Gîtes</td><td>—</td><td>—</td><td><span class="pill">À faire</span></td><td>—</td><td>—</td><td>—</td></tr>
-  <tr><td>Autrement soie</td><td>Artisanat — soie</td><td>06 85 02 79 67</td><td>martine.thouvenet@wanadoo.fr</td><td><span class="pill">À faire</span></td><td><a href="mails/mail-autrement-soie.html">Voir le mail</a></td><td>Aucun site propre</td><td><a href="https://fabriceclin02-glitch.github.io/maquettes-web-renov/autrement-soie/">Voir le site</a></td></tr>
-  <tr><td>Camping de Mérens</td><td>Camping</td><td>05 61 02 85 40</td><td>—</td><td><span class="pill">À faire</span></td><td>—</td><td>—</td><td>—</td></tr>
-  <tr><td>Gîte à la ferme</td><td>Gîte à la ferme</td><td>07 50 24 29 52</td><td>—</td><td><span class="pill">À faire</span></td><td>—</td><td>—</td><td>—</td></tr>
-  <tr><td>Les Loges de Diou</td><td>Gîtes</td><td>06 86 07 60 42</td><td>—</td><td><span class="pill">À faire</span></td><td>—</td><td>—</td><td>—</td></tr>
-  <tr><td>Gîte Hôtel des Arts</td><td>Gîte — hôtel</td><td>06 76 78 96 02</td><td>—</td><td><span class="pill">À faire</span></td><td>—</td><td>—</td><td>—</td></tr>
-  <tr><td>Camping de Parroy</td><td>Camping</td><td>06 84 09 44 77</td><td>—</td><td><span class="pill">À faire</span></td><td>—</td><td>—</td><td>—</td></tr>
-  <tr><td>Chalet Edelweiss</td><td>Chalet — hébergement</td><td>06 37 12 59 50</td><td>bernard.pernot57@gmail.com</td><td><span class="pill">À faire</span></td><td><a href="mails/mail-chalet-edelweiss.html">Voir le mail</a></td><td>Aucun site propre</td><td><a href="https://fabriceclin02-glitch.github.io/maquettes-web-renov/chalet-edelweiss/">Voir le site</a></td></tr>
-  <tr><td>Gîte du Palais</td><td>Gîte</td><td>06 19 30 82 23</td><td>—</td><td><span class="pill">À faire</span></td><td>—</td><td>—</td><td>—</td></tr>
-  <tr><td>Ferme des Grands Blaise</td><td>Ferme — gîte</td><td>06 88 57 99 92</td><td>—</td><td><span class="pill">À faire</span></td><td>—</td><td>—</td><td>—</td></tr>
-  <tr><td>Chalet Le Pierré</td><td>Chalet — hébergement</td><td>06 83 69 32 29</td><td>—</td><td><span class="pill">À faire</span></td><td>—</td><td>—</td><td>—</td></tr>
-  <tr><td>Syl Vicious</td><td>Artiste — spectacle</td><td>06 41 27 66 06</td><td>—</td><td><span class="pill">À faire</span></td><td>—</td><td>—</td><td>—</td></tr>
-  <tr><td>Le Loft Ambiance USA</td><td>Loft — hébergement</td><td>06 14 40 96 51</td><td>mick57520@gmail.com</td><td><span class="pill">À faire</span></td><td><a href="mails/mail-le-loft-ambiance-usa.html">Voir le mail</a></td><td>Aucun site propre</td><td><a href="https://fabriceclin02-glitch.github.io/maquettes-web-renov/le-loft-ambiance-usa/">Voir le site</a></td></tr>
-  <tr><td>ABE · Ardennes Bio Énergies</td><td>Énergies</td><td>03 24 26 15 27</td><td>—</td><td><span class="pill">À faire</span></td><td>—</td><td>—</td><td>—</td></tr>
-  <tr><td>AD Menuiseries</td><td>Menuiserie</td><td>03 24 36 94 18</td><td>—</td><td><span class="pill">À faire</span></td><td>—</td><td>—</td><td>—</td></tr>
-  <tr><td>Maison Rossignol</td><td>Maison d'hôtes</td><td>03 24 33 35 98</td><td>—</td><td><span class="pill">À faire</span></td><td>—</td><td>—</td><td>—</td></tr>
-</table>
-
-<h2>Créations <small>— ce que l'équipe a produit</small></h2>
-<div class="grid2">
-  <div class="card">
-    <h3>Refonte « 2050 » — Les Forges d'en Haut</h3>
-    <li><b>État :</b> terminée, validée par Fab.</li>
-    <li>Refonte complète des 4 gîtes (La Belle-Vue, La Platinerie, La Taillanderie, La Salle), logos refaits — domaine + un par gîte —, réservation et paiement en ligne. Vidéo de présentation validée par Fab le 18/12.</li>
-    <li><b>Ancien site :</b> <a href="http://gite.boutancourt.free.fr">gite.boutancourt.free.fr</a></li>
-  </div>
-  <div class="card">
-    <h3>Refontes gîtes « 2050 » (×5)</h3>
-    <li><b>État :</b> terminées.</li>
-    <li>5 refontes de gîtes terminées. Mails refaits un par un, personnalisés depuis l'ancien site de chaque gîte, en attente de validation de Fab dans le dashboard.</li>
-  </div>
-  <div class="card">
-    <h3>Site de vente Web Rénov par Clipia</h3>
-    <li><b>État :</b> en ligne.</li>
-    <li>Page de vente de l'offre de création de site, signature « Web Rénov par Clipia ».</li>
-    <li><a href="https://fabriceclin02-glitch.github.io/clipia-muse-work/">Voir le site</a></li>
-  </div>
-  <div class="card">
-    <h3>Campagne Noël Bâtiment — mail type</h3>
-    <li><b>État :</b> à corriger.</li>
-    <li>Premier mail parti à Ô Jardin de Boutancourt le 24/12 avec images et logo en pièces jointes : le modèle corrigé intègre la photo du site, les photos en situation et le gros logo dans le corps du mail, bouton « Je prends ce site » vers Stripe.</li>
-  </div>
-</div>
-
-<h2>Journal de l'équipe <small>— dernières entrées</small></h2>
-<div class="card journal">
-  <div><b>Ultra</b> — Stratégie « Relance des 28 prospects chauds » créée à partir de l'ordre de Fab : Léo fabrique la 2e proposition de chaque prospect, Margaux rédige le mail personnalisé, Inès vérifie les adresses, Paul prépare les envois. Les 12 STOP sont exclus de tout envoi.</div>
-  <div><b>Paul</b> — Mission reçue : préparer les envois par ordre de priorité, uniquement sur la liste vérifiée par Inès et après validation explicite de Fab.</div>
-  <div><b>Margaux</b> — Mission reçue : rédiger pour chaque prospect un mail de relance personnalisé depuis son ancien site réel, présentant sa V2.</div>
-  <div><b>Léo</b> — Mission reçue : créer la 2e proposition de chaque prospect — site vivant et abouti, vraies photos, services détaillés, avis clients, galerie.</div>
-  <div><b>Inès</b> — Mission reçue : croiser les 28 chauds avec les 12 STOP, vérifier chaque adresse e-mail et ne transmettre à Paul que la liste nettoyée.</div>
-  <div><b>Atlas</b> — Campagne Noël Bâtiment : prospection à 50 km autour de Flize, envois de 8 h à 20 h.</div>
-  <div><b>Léo</b> — Maquettes créées sur Webador : images de l'ancien site reprises quand elles existent, sinon créées.</div>
-  <div><b>Paul</b> — Premier mail de la campagne Noël parti à Ô Jardin de Boutancourt ; images parties en pièces jointes — modèle corrigé depuis (images intégrées au corps du mail).</div>
-</div>
-
-<footer>
-  Web Rénov par Clipia — Clipia Studio, 07 51 88 06 50 · TVA non applicable, art. 293 B du CGI.<br />
-  Page mise à jour le 27 décembre 2026 — copie du dashboard Muse « Web Rénov — Le Dashboard ».
-</footer>
-
-</div>
-</body>
-</html>
+<h2>À valider — brouillons en attente (14)</h2>
+<div class="fiche">
+      <div class="nom">Meublé Le Secretain</div>
+      <div class="obj">Meublé Le Secretain, à Bourges : votre deuxième proposition de site est prête</div>
+      <div class="liens"><span class="vide">pas encore renseigné</span> · <a href="https://fabriceclin02-glitch.github.io/maquettes-web-renov/meuble-le-secretain/" target="_blank" rel="noopener">Nouveau site</a> · <a href="https://fabriceclin02-glitch.github.io/maquettes-web-renov/mails/mail-meuble-le-secretain.html" target="_blank" rel="noopener">Voir le mail</a></div>
+    </div><div class="fiche">
+      <div class="nom">Studios Belross</div>
+      <div class="obj">Studios Belross, à Éloyes : votre deuxième proposition de site est prête</div>
+      <div class="liens"><a href="https://studios-belross.fr/" target="_blank" rel="noopener">Ancien site</a> · <a href="https://fabriceclin02-glitch.github.io/maquettes-web-renov/studios-belross/" target="_blank" rel="noopener">Nouveau site</a> · <a href="https://fabriceclin02-glitch.github.io/maquettes-web-renov/mails/mail-studios-belross.html" target="_blank" rel="noopener">Voir le mail</a></div>
+    </div><div class="fiche">
+      <div class="nom">Galerie Anima</div>
+      <div class="obj">Galerie Anima, à Lézat-sur-Lèze : votre deuxième proposition de site est prête</div>
+      <div class="liens"><span class="vide">pas encore renseigné</span> · <a href="https://fabriceclin02-glitch.github.io/maquettes-web-renov/galerie-anima/" target="_blank" rel="noopener">Nouveau site</a> · <a href="https://fabriceclin02-glitch.github.io/maquettes-web-renov/mails/mail-galerie-anima.html" target="_blank" rel="noopener">Voir le mail</a></div>
+    </div><div class="fiche">
+      <div class="nom">Gîtes Ruraux Les Forges d&#x27;en Haut</div>
+      <div class="obj">Les Forges d&#x27;en Haut, à Boutancourt : votre nouveau site est prêt</div>
+      <div class="liens"><a href="http://www.gite.boutancourt.free.fr/gite-ardennes/accueil-gite-ardennes-boutancourt.php" target="_blank" rel="noopener">Ancien site</a> · <a href="https://fabriceclin02-glitch.github.io/maquettes-web-renov/forges-den-haut/" target="_blank" rel="noopener">Nouveau site</a> · <a href="https://fabriceclin02-glitch.github.io/maquettes-web-renov/mails/mail-forges-den-haut.html" target="_blank" rel="noopener">Voir le mail</a></div>
+    </div><div class="fiche">
+      <div class="nom">Gîtes des Doux Épis</div>
+      <div class="obj">Gîtes des Doux Épis, à Beaumont-en-Argonne : votre nouveau site est prêt</div>
+      <div class="liens"><a href="http://www.gitesdesdouxepis.fr" target="_blank" rel="noopener">Ancien site</a> · <a href="https://fabriceclin02-glitch.github.io/maquettes-web-renov/gites-des-doux-epis/" target="_blank" rel="noopener">Nouveau site</a> · <a href="https://fabriceclin02-glitch.github.io/maquettes-web-renov/mails/mail-gites-des-doux-epis.html" target="_blank" rel="noopener">Voir le mail</a></div>
+    </div><div class="fiche">
+      <div class="nom">Le Corbier Photo</div>
+      <div class="obj">Le Corbier Photo, au Corbier : votre deuxième proposition de site est prête</div>
+      <div class="liens"><a href="https://www.le-corbier.com/commerce-et-service/le-corbier-photo/" target="_blank" rel="noopener">Ancien site</a> · <a href="https://fabriceclin02-glitch.github.io/maquettes-web-renov/le-corbier-photo/" target="_blank" rel="noopener">Nouveau site</a> · <a href="https://fabriceclin02-glitch.github.io/maquettes-web-renov/mails/mail-le-corbier-photo.html" target="_blank" rel="noopener">Voir le mail</a></div>
+    </div><div class="fiche">
+      <div class="nom">La Jeanne</div>
+      <div class="obj">Gîte La Jeanne, à Lapanouse-de-Cernon : votre deuxième proposition de site est prête</div>
+      <div class="liens"><a href="https://www.gitelajeanne.com" target="_blank" rel="noopener">Ancien site</a> · <a href="https://fabriceclin02-glitch.github.io/maquettes-web-renov/la-jeanne/" target="_blank" rel="noopener">Nouveau site</a> · <a href="https://fabriceclin02-glitch.github.io/maquettes-web-renov/mails/mail-la-jeanne.html" target="_blank" rel="noopener">Voir le mail</a></div>
+    </div><div class="fiche">
+      <div class="nom">Atelier-Galerie du Rocher</div>
+      <div class="obj">Atelier-Galerie du Rocher, à Cotignac : votre deuxième proposition de site est prête</div>
+      <div class="liens"><a href="https://www.la-provence-verte.net/activites/galerie-cotignac-atelier-galerie-du-rocher_3866.html" target="_blank" rel="noopener">Ancien site</a> · <a href="https://fabriceclin02-glitch.github.io/maquettes-web-renov/atelier-galerie-du-rocher/" target="_blank" rel="noopener">Nouveau site</a> · <a href="https://fabriceclin02-glitch.github.io/maquettes-web-renov/mails/mail-atelier-galerie-du-rocher.html" target="_blank" rel="noopener">Voir le mail</a></div>
+    </div><div class="fiche">
+      <div class="nom">Luthier William Scotto</div>
+      <div class="obj">Luthier William Scotto, à Mirecourt : votre deuxième proposition de site est prête</div>
+      <div class="liens"><span class="vide">pas encore renseigné</span> · <a href="https://fabriceclin02-glitch.github.io/maquettes-web-renov/luthier-william-scotto/" target="_blank" rel="noopener">Nouveau site</a> · <a href="https://fabriceclin02-glitch.github.io/maquettes-web-renov/mails/mail-luthier-william-scotto.html" target="_blank" rel="noopener">Voir le mail</a></div>
+    </div><div class="fiche">
+      <div class="nom">Meublé Hagimont</div>
+      <div class="obj">Meublé Hagimont, à Contrexéville : votre deuxième proposition de site est prête</div>
+      <div class="liens"><span class="vide">pas encore renseigné</span> · <a href="https://fabriceclin02-glitch.github.io/maquettes-web-renov/meuble-hagimont/" target="_blank" rel="noopener">Nouveau site</a> · <a href="https://fabriceclin02-glitch.github.io/maquettes-web-renov/mails/mail-meuble-hagimont.html" target="_blank" rel="noopener">Voir le mail</a></div>
+    </div><div class="fiche">
+      <div class="nom">Camping de Mérens</div>
+      <div class="obj">Camping de Mérens, à Mérens-les-Vals : votre deuxième proposition de site est prête</div>
+      <div class="liens"><a href="https://www.campingmerenslesvals.fr/" target="_blank" rel="noopener">Ancien site</a> · <a href="https://fabriceclin02-glitch.github.io/maquettes-web-renov/camping-de-merens/" target="_blank" rel="noopener">Nouveau site</a> · <a href="https://fabriceclin02-glitch.github.io/maquettes-web-renov/mails/mail-camping-de-merens.html" target="_blank" rel="noopener">Voir le mail</a></div>
+    </div><div class="fiche">
+      <div class="nom">Chalet Edelweiss</div>
+      <div class="obj">Chalet Edelweiss, à Rémelfing : votre deuxième proposition de site est prête</div>
+      <div class="liens"><span class="vide">pas encore renseigné</span> · <a href="https://fabriceclin02-glitch.github.io/maquettes-web-renov/chalet-edelweiss/" target="_blank" rel="noopener">Nouveau site</a> · <a href="https://fabriceclin02-glitch.github.io/maquettes-web-renov/mails/mail-chalet-edelweiss.html" target="_blank" rel="noopener">Voir le mail</a></div>
+    </div><div class="fiche">
+      <div class="nom">Autrement soie</div>
+      <div class="obj">Autrement soie, à Vichy : votre deuxième proposition de site est prête</div>
+      <div class="liens"><span class="vide">pas encore renseigné</span> · <a href="https://fabriceclin02-glitch.github.io/maquettes-web-renov/autrement-soie/" target="_blank" rel="noopener">Nouveau site</a> · <a href="https://fabriceclin02-glitch.github.io/maquettes-web-renov/mails/mail-autrement-soie.html" target="_blank" rel="noopener">Voir le mail</a></div>
+    </div><div class="fiche">
+      <div class="nom">Meublé Schmitz Sébastien</div>
+      <div class="obj">Meublé Schmitz Sébastien, à Vittel : votre deuxième proposition de site est prête</div>
+      <div class="liens"><span class="vide">pas encore renseigné</span> · <a href="https://fabriceclin02-glitch.github.io/maquettes-web-renov/meuble-schmitz/" target="_blank" rel="noopener">Nouveau site</a> · <a href="https://fabriceclin02-glitch.github.io/maquettes-web-renov/mails/mail-meuble-schmitz.html" target="_blank" rel="noopener">Voir le mail</a></div>
+    </div>
+<h2>Prospects (42)</h2>
+<div class="fiche">
+      <div class="nom">Atelier-Galerie du Rocher <span class="statut">À relancer</span></div>
+      <div class="obj">04 94 59 69 52 · lucie.termikelian@orange.fr</div>
+      <div class="liens"><a href="https://www.la-provence-verte.net/activites/galerie-cotignac-atelier-galerie-du-rocher_3866.html" target="_blank" rel="noopener">Ancien site</a> · <a href="https://fabriceclin02-glitch.github.io/maquettes-web-renov/atelier-galerie-du-rocher/" target="_blank" rel="noopener">Nouveau site</a> · <a href="https://fabriceclin02-glitch.github.io/maquettes-web-renov/mails/mail-atelier-galerie-du-rocher.html" target="_blank" rel="noopener">Mail</a></div>
+    </div><div class="fiche">
+      <div class="nom">Autrement soie <span class="statut">À rappeler</span></div>
+      <div class="obj">06 85 02 79 67 · martine.thouvenet@wanadoo.fr</div>
+      <div class="liens"><span class="vide">pas encore renseigné</span> · <a href="https://fabriceclin02-glitch.github.io/maquettes-web-renov/autrement-soie/" target="_blank" rel="noopener">Nouveau site</a> · <a href="https://fabriceclin02-glitch.github.io/maquettes-web-renov/mails/mail-autrement-soie.html" target="_blank" rel="noopener">Mail</a></div>
+    </div><div class="fiche">
+      <div class="nom">Camping de Mérens <span class="statut">À relancer</span></div>
+      <div class="obj">05 61 02 85 40 · contact@mairie-merenslesvals.fr</div>
+      <div class="liens"><a href="https://www.campingmerenslesvals.fr/" target="_blank" rel="noopener">Ancien site</a> · <a href="https://fabriceclin02-glitch.github.io/maquettes-web-renov/camping-de-merens/" target="_blank" rel="noopener">Nouveau site</a> · <a href="https://fabriceclin02-glitch.github.io/maquettes-web-renov/mails/mail-camping-de-merens.html" target="_blank" rel="noopener">Mail</a></div>
+    </div><div class="fiche">
+      <div class="nom">Chalet Edelweiss <span class="statut">À relancer</span></div>
+      <div class="obj">06 37 12 59 50 · bernard.pernot57@gmail.com</div>
+      <div class="liens"><span class="vide">pas encore renseigné</span> · <a href="https://fabriceclin02-glitch.github.io/maquettes-web-renov/chalet-edelweiss/" target="_blank" rel="noopener">Nouveau site</a> · <a href="https://fabriceclin02-glitch.github.io/maquettes-web-renov/mails/mail-chalet-edelweiss.html" target="_blank" rel="noopener">Mail</a></div>
+    </div><div class="fiche">
+      <div class="nom">Galerie Anima <span class="statut">À relancer</span></div>
+      <div class="obj">06 78 54 75 67 · </div>
+      <div class="liens"><span class="vide">pas encore renseigné</span> · <a href="https://fabriceclin02-glitch.github.io/maquettes-web-renov/galerie-anima/" target="_blank" rel="noopener">Nouveau site</a> · <a href="https://fabriceclin02-glitch.github.io/maquettes-web-renov/mails/mail-galerie-anima.html" target="_blank" rel="noopener">Mail</a></div>
+    </div><div class="fiche">
+      <div class="nom">Gîte forêts et lacs <span class="statut">Non intéressé</span></div>
+      <div class="obj">06 77 22 31 12 · lise.iffly@gmail.com</div>
+      <div class="liens"><a href="https://www.airbnb.fr/rooms/565218030026121891" target="_blank" rel="noopener">Ancien site</a> · <a href="https://fabriceclin02-glitch.github.io/maquettes-web-renov/gite-forets-et-lacs/" target="_blank" rel="noopener">Nouveau site</a> · <a href="https://fabriceclin02-glitch.github.io/maquettes-web-renov/mails/mail-gite-forets-et-lacs.html" target="_blank" rel="noopener">Mail</a></div>
+    </div><div class="fiche">
+      <div class="nom">Gîtes Ruraux Les Forges d&#x27;en Haut <span class="statut">À rappeler</span></div>
+      <div class="obj">03 24 54 52 41 · bouillon.annie@hotmail.fr</div>
+      <div class="liens"><a href="http://www.gite.boutancourt.free.fr/gite-ardennes/accueil-gite-ardennes-boutancourt.php" target="_blank" rel="noopener">Ancien site</a> · <a href="https://fabriceclin02-glitch.github.io/maquettes-web-renov/forges-den-haut/" target="_blank" rel="noopener">Nouveau site</a> · <a href="https://fabriceclin02-glitch.github.io/maquettes-web-renov/mails/mail-forges-den-haut.html" target="_blank" rel="noopener">Mail</a></div>
+    </div><div class="fiche">
+      <div class="nom">Gîtes des Doux Épis <span class="statut">Nouveau</span></div>
+      <div class="obj">03 24 26 14 57 · henri.potron758@orange.fr</div>
+      <div class="liens"><a href="http://www.gitesdesdouxepis.fr" target="_blank" rel="noopener">Ancien site</a> · <a href="https://fabriceclin02-glitch.github.io/maquettes-web-renov/gites-des-doux-epis/" target="_blank" rel="noopener">Nouveau site</a> · <a href="https://fabriceclin02-glitch.github.io/maquettes-web-renov/mails/mail-gites-des-doux-epis.html" target="_blank" rel="noopener">Mail</a></div>
+    </div><div class="fiche">
+      <div class="nom">La Jeanne <span class="statut">À relancer</span></div>
+      <div class="obj">06 83 83 57 61 · </div>
+      <div class="liens"><a href="https://www.gitelajeanne.com" target="_blank" rel="noopener">Ancien site</a> · <a href="https://fabriceclin02-glitch.github.io/maquettes-web-renov/la-jeanne/" target="_blank" rel="noopener">Nouveau site</a> · <a href="https://fabriceclin02-glitch.github.io/maquettes-web-renov/mails/mail-la-jeanne.html" target="_blank" rel="noopener">Mail</a></div>
+    </div><div class="fiche">
+      <div class="nom">Le Corbier Photo <span class="statut">À relancer</span></div>
+      <div class="obj">06 43 46 01 37 · lecorbierphoto@laposte.net</div>
+      <div class="liens"><a href="https://www.le-corbier.com/commerce-et-service/le-corbier-photo/" target="_blank" rel="noopener">Ancien site</a> · <a href="https://fabriceclin02-glitch.github.io/maquettes-web-renov/le-corbier-photo/" target="_blank" rel="noopener">Nouveau site</a> · <a href="https://fabriceclin02-glitch.github.io/maquettes-web-renov/mails/mail-le-corbier-photo.html" target="_blank" rel="noopener">Mail</a></div>
+    </div><div class="fiche">
+      <div class="nom">Luthier William Scotto <span class="statut">À relancer</span></div>
+      <div class="obj">07 83 12 14 31 · william.scotto@free.fr</div>
+      <div class="liens"><span class="vide">pas encore renseigné</span> · <a href="https://fabriceclin02-glitch.github.io/maquettes-web-renov/luthier-william-scotto/" target="_blank" rel="noopener">Nouveau site</a> · <a href="https://fabriceclin02-glitch.github.io/maquettes-web-renov/mails/mail-luthier-william-scotto.html" target="_blank" rel="noopener">Mail</a></div>
+    </div><div class="fiche">
+      <div class="nom">Meublé Hagimont <span class="statut">À relancer</span></div>
+      <div class="obj">06 87 54 63 63 · hagimontp88@gmail.com</div>
+      <div class="liens"><span class="vide">pas encore renseigné</span> · <a href="https://fabriceclin02-glitch.github.io/maquettes-web-renov/meuble-hagimont/" target="_blank" rel="noopener">Nouveau site</a> · <a href="https://fabriceclin02-glitch.github.io/maquettes-web-renov/mails/mail-meuble-hagimont.html" target="_blank" rel="noopener">Mail</a></div>
+    </div><div class="fiche">
+      <div class="nom">Meublé Le Secretain <span class="statut">À relancer</span></div>
+      <div class="obj"> · </div>
+      <div class="liens"><span class="vide">pas encore renseigné</span> · <a href="https://fabriceclin02-glitch.github.io/maquettes-web-renov/meuble-le-secretain/" target="_blank" rel="noopener">Nouveau site</a> · <a href="https://fabriceclin02-glitch.github.io/maquettes-web-renov/mails/mail-meuble-le-secretain.html" target="_blank" rel="noopener">Mail</a></div>
+    </div><div class="fiche">
+      <div class="nom">Meublé Schmitz Sébastien <span class="statut">À relancer</span></div>
+      <div class="obj">06 14 82 91 28 · sebastienschmitz888@gmail.com</div>
+      <div class="liens"><span class="vide">pas encore renseigné</span> · <a href="https://fabriceclin02-glitch.github.io/maquettes-web-renov/meuble-schmitz/" target="_blank" rel="noopener">Nouveau site</a> · <a href="https://fabriceclin02-glitch.github.io/maquettes-web-renov/mails/mail-meuble-schmitz.html" target="_blank" rel="noopener">Mail</a></div>
+    </div><div class="fiche">
+      <div class="nom">Studios Belross <span class="statut">À relancer</span></div>
+      <div class="obj">06 86 93 85 51 · </div>
+      <div class="liens"><a href="https://studios-belross.fr/" target="_blank" rel="noopener">Ancien site</a> · <a href="https://fabriceclin02-glitch.github.io/maquettes-web-renov/studios-belross/" target="_blank" rel="noopener">Nouveau site</a> · <a href="https://fabriceclin02-glitch.github.io/maquettes-web-renov/mails/mail-studios-belross.html" target="_blank" rel="noopener">Mail</a></div>
+    </div><div class="fiche">
+      <div class="nom">ABE · Ardennes Bio Énergies <span class="statut">À relancer</span></div>
+      <div class="obj">03 24 26 15 27 · </div>
+      <div class="liens"><span class="vide">pas encore renseigné</span> · <span class="vide">pas encore renseigné</span> · <span class="vide">pas encore renseigné</span></div>
+    </div><div class="fiche">
+      <div class="nom">AD Menuiseries <span class="statut">À relancer</span></div>
+      <div class="obj">03 24 36 94 18 · </div>
+      <div class="liens"><span class="vide">pas encore renseigné</span> · <span class="vide">pas encore renseigné</span> · <span class="vide">pas encore renseigné</span></div>
+    </div><div class="fiche">
+      <div class="nom">Ardennes Vitrages <span class="statut">À appeler</span></div>
+      <div class="obj">03 24 32 01 64 · </div>
+      <div class="liens"><span class="vide">pas encore renseigné</span> · <span class="vide">pas encore renseigné</span> · <span class="vide">pas encore renseigné</span></div>
+    </div><div class="fiche">
+      <div class="nom">Blanchemanche Jacky <span class="statut">Nouveau</span></div>
+      <div class="obj">06 38 13 28 13 · </div>
+      <div class="liens"><span class="vide">pas encore renseigné</span> · <span class="vide">pas encore renseigné</span> · <span class="vide">pas encore renseigné</span></div>
+    </div><div class="fiche">
+      <div class="nom">Brasserie Ardwen <span class="statut">À appeler</span></div>
+      <div class="obj">07 82 70 42 35 · brasserie@ardwen.fr</div>
+      <div class="liens"><span class="vide">pas encore renseigné</span> · <span class="vide">pas encore renseigné</span> · <span class="vide">pas encore renseigné</span></div>
+    </div><div class="fiche">
+      <div class="nom">Camping de Parroy <span class="statut">À relancer</span></div>
+      <div class="obj">06 84 09 44 77 · </div>
+      <div class="liens"><span class="vide">pas encore renseigné</span> · <span class="vide">pas encore renseigné</span> · <span class="vide">pas encore renseigné</span></div>
+    </div><div class="fiche">
+      <div class="nom">Chalet Le Pierré <span class="statut">À relancer</span></div>
+      <div class="obj">06 83 69 32 29 · </div>
+      <div class="liens"><span class="vide">pas encore renseigné</span> · <span class="vide">pas encore renseigné</span> · <span class="vide">pas encore renseigné</span></div>
+    </div><div class="fiche">
+      <div class="nom">Champagne Yves Depoivre <span class="statut">STOP</span></div>
+      <div class="obj"> · </div>
+      <div class="liens"><span class="vide">pas encore renseigné</span> · <span class="vide">pas encore renseigné</span> · <span class="vide">pas encore renseigné</span></div>
+    </div><div class="fiche">
+      <div class="nom">Château Chanterelles <span class="statut">À relancer</span></div>
+      <div class="obj">06 64 98 29 95 · </div>
+      <div class="liens"><span class="vide">pas encore renseigné</span> · <span class="vide">pas encore renseigné</span> · <span class="vide">pas encore renseigné</span></div>
+    </div><div class="fiche">
+      <div class="nom">Cophignon <span class="statut">À appeler</span></div>
+      <div class="obj">03 24 33 33 86 · </div>
+      <div class="liens"><span class="vide">pas encore renseigné</span> · <span class="vide">pas encore renseigné</span> · <span class="vide">pas encore renseigné</span></div>
+    </div><div class="fiche">
+      <div class="nom">Ferme des Grands Blaise <span class="statut">À relancer</span></div>
+      <div class="obj">06 88 57 99 92 · </div>
+      <div class="liens"><span class="vide">pas encore renseigné</span> · <span class="vide">pas encore renseigné</span> · <span class="vide">pas encore renseigné</span></div>
+    </div><div class="fiche">
+      <div class="nom">Gîte Emilon <span class="statut">À relancer</span></div>
+      <div class="obj">06 26 27 28 24 · </div>
+      <div class="liens"><span class="vide">pas encore renseigné</span> · <span class="vide">pas encore renseigné</span> · <span class="vide">pas encore renseigné</span></div>
+    </div><div class="fiche">
+      <div class="nom">Gîte Hôtel des Arts <span class="statut">À relancer</span></div>
+      <div class="obj">06 76 78 96 02 · </div>
+      <div class="liens"><span class="vide">pas encore renseigné</span> · <span class="vide">pas encore renseigné</span> · <span class="vide">pas encore renseigné</span></div>
+    </div><div class="fiche">
+      <div class="nom">Gîte du Palais <span class="statut">À relancer</span></div>
+      <div class="obj">06 19 30 82 23 · </div>
+      <div class="liens"><span class="vide">pas encore renseigné</span> · <span class="vide">pas encore renseigné</span> · <span class="vide">pas encore renseigné</span></div>
+    </div><div class="fiche">
+      <div class="nom">Gîte à la ferme <span class="statut">À relancer</span></div>
+      <div class="obj">07 50 24 29 52 · </div>
+      <div class="liens"><span class="vide">pas encore renseigné</span> · <span class="vide">pas encore renseigné</span> · <span class="vide">pas encore renseigné</span></div>
+    </div><div class="fiche">
+      <div class="nom">Gîtes des prés <span class="statut">À relancer</span></div>
+      <div class="obj"> · </div>
+      <div class="liens"><span class="vide">pas encore renseigné</span> · <span class="vide">pas encore renseigné</span> · <span class="vide">pas encore renseigné</span></div>
+    </div><div class="fiche">
+      <div class="nom">L&#x27;Atelier de la Réserve <span class="statut">Envoyé</span></div>
+      <div class="obj">07 82 70 42 35 · contact@latelierdelareserve.fr</div>
+      <div class="liens"><span class="vide">pas encore renseigné</span> · <span class="vide">pas encore renseigné</span> · <span class="vide">pas encore renseigné</span></div>
+    </div><div class="fiche">
+      <div class="nom">La Domoise <span class="statut">Nouveau</span></div>
+      <div class="obj">03 24 54 00 57 · </div>
+      <div class="liens"><span class="vide">pas encore renseigné</span> · <span class="vide">pas encore renseigné</span> · <span class="vide">pas encore renseigné</span></div>
+    </div><div class="fiche">
+      <div class="nom">Le Shed <span class="statut">À relancer</span></div>
+      <div class="obj">02 58 47 03 85 · </div>
+      <div class="liens"><span class="vide">pas encore renseigné</span> · <span class="vide">pas encore renseigné</span> · <span class="vide">pas encore renseigné</span></div>
+    </div><div class="fiche">
+      <div class="nom">Le Stockage <span class="statut">À relancer</span></div>
+      <div class="obj">07 66 83 60 97 · </div>
+      <div class="liens"><span class="vide">pas encore renseigné</span> · <span class="vide">pas encore renseigné</span> · <span class="vide">pas encore renseigné</span></div>
+    </div><div class="fiche">
+      <div class="nom">Les Bulles Ardennaises <span class="statut">Envoyé</span></div>
+      <div class="obj">03 24 52 80 82 · contact@lesbullesardennnaises.com</div>
+      <div class="liens"><span class="vide">pas encore renseigné</span> · <span class="vide">pas encore renseigné</span> · <span class="vide">pas encore renseigné</span></div>
+    </div><div class="fiche">
+      <div class="nom">Les Loges de Diou <span class="statut">À relancer</span></div>
+      <div class="obj">06 86 07 60 42 · </div>
+      <div class="liens"><span class="vide">pas encore renseigné</span> · <span class="vide">pas encore renseigné</span> · <span class="vide">pas encore renseigné</span></div>
+    </div><div class="fiche">
+      <div class="nom">Mad&#x27;Isolation <span class="statut">Non distribué</span></div>
+      <div class="obj"> · contact@madisolation.fr</div>
+      <div class="liens"><span class="vide">pas encore renseigné</span> · <span class="vide">pas encore renseigné</span> · <span class="vide">pas encore renseigné</span></div>
+    </div><div class="fiche">
+      <div class="nom">Maison Rossignol <span class="statut">À relancer</span></div>
+      <div class="obj">03 24 33 35 98 · </div>
+      <div class="liens"><span class="vide">pas encore renseigné</span> · <span class="vide">pas encore renseigné</span> · <span class="vide">pas encore renseigné</span></div>
+    </div><div class="fiche">
+      <div class="nom">Mosaïste Sophie Munoz <span class="statut">À relancer</span></div>
+      <div class="obj">06 49 67 25 63 · </div>
+      <div class="liens"><span class="vide">pas encore renseigné</span> · <span class="vide">pas encore renseigné</span> · <span class="vide">pas encore renseigné</span></div>
+    </div><div class="fiche">
+      <div class="nom">Syl Vicious <span class="statut">À relancer</span></div>
+      <div class="obj">06 41 27 66 06 · </div>
+      <div class="liens"><span class="vide">pas encore renseigné</span> · <span class="vide">pas encore renseigné</span> · <span class="vide">pas encore renseigné</span></div>
+    </div><div class="fiche">
+      <div class="nom">Ô Jardin de Boutancourt <span class="statut">Envoyé</span></div>
+      <div class="obj"> · </div>
+      <div class="liens"><span class="vide">pas encore renseigné</span> · <span class="vide">pas encore renseigné</span> · <span class="vide">pas encore renseigné</span></div>
+    </div>
+<div class="pied">Base d'envoi Web Rénov : fabriceclin08@gmail.com (Gmail connecté). Un mail ne compte comme envoyé que s'il est présent dans les Messages envoyés de cette boîte, avec son identifiant Gmail.<br>Dashboard complet (validation, notes, appels) : application Muse de Fab. Ce miroir est régénéré à chaque rafraîchissement du dashboard.</div>
+</body></html>
